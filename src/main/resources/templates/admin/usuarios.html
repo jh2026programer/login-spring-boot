@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestión de Usuarios | Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            background: #f0f2f5;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .navbar-custom {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .card-dashboard {
+            border: none;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+        .btn-custom {
+            border-radius: 30px;
+            padding: 8px 20px;
+            font-weight: 500;
+        }
+        .table-custom {
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .table-custom thead {
+            background: linear-gradient(45deg, #0f2027, #203a43);
+            color: white;
+        }
+        .badge-role {
+            background: #e9ecef;
+            color: #2c3e50;
+            padding: 5px 12px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-right: 5px;
+        }
+        footer {
+            background: white;
+            border-top: 1px solid #dee2e6;
+            padding: 1rem 0;
+            margin-top: 2rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #6c757d;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container">
+            <a class="navbar-brand text-white" th:href="@{/dashboard/inicio}">
+                <i class="fas fa-university me-2"></i>Sistema Universitario
+            </a>
+            <div class="ms-auto">
+                <a th:href="@{/dashboard/inicio}" class="btn btn-outline-light btn-sm rounded-pill px-3">
+                    <i class="fas fa-arrow-left me-1"></i>Volver al Dashboard
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="card card-dashboard">
+            <div class="card-header bg-white border-0 pt-4 d-flex justify-content-between align-items-center flex-wrap">
+                <h4 class="mb-0"><i class="fas fa-users me-2 text-primary"></i>Lista de Usuarios</h4>
+                <a th:href="@{/admin/registro-admin}" class="btn btn-success btn-custom mt-2 mt-sm-0">
+                    <i class="fas fa-user-plus me-2"></i>Nuevo Usuario
+                </a>
+            </div>
+            <div class="card-body">
+                <div th:if="${param.creado}" class="alert alert-success alert-dismissible fade show">
+                    <i class="fas fa-check-circle me-2"></i>Usuario creado exitosamente.
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover table-custom">
+                        <thead>
+                            <tr><th>ID</th><th>Nombre completo</th><th>Username</th><th>Email</th><th>Roles</th><th>Estado</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="user : ${usuarios}">
+                                <td th:text="${user.id}"></td>
+                                <td th:text="${user.nombreCompleto}"></td>
+                                <td th:text="${user.username}"></td>
+                                <td th:text="${user.email}"></td>
+                                <td>
+                                    <span th:each="rol : ${user.roles}" class="badge-role" th:text="${rol.nombre}"></span>
+                                </td>
+                                <td>
+                                    <span th:if="${user.activo}" class="badge bg-success">Activo</span>
+                                    <span th:unless="${user.activo}" class="badge bg-secondary">Inactivo</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer>
+        &copy; 2025 Sistema Universitario - Panel de Administración
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
